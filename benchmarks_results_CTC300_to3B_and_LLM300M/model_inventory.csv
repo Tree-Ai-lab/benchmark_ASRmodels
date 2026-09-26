@@ -1,0 +1,10 @@
+key,family,model_card,parameters,fp32_gib,published_inference_vram_gib,published_rtf,direct_asr,language_conditioning,notes
+omniASR_W2V_300M,w2v,omniASR_W2V_300M,317390592,1.2,,,False,False,Encodeur SSL : tête CTC requise
+omniASR_W2V_1B,w2v,omniASR_W2V_1B,965514752,3.6,,,False,False,Encodeur SSL : tête CTC requise
+omniASR_W2V_3B,w2v,omniASR_W2V_3B,3064124672,12.0,,,False,False,Encodeur SSL : tête CTC requise
+omniASR_CTC_300M,ctc,omniASR_CTC_300M,325494996,1.3,2.0,0.001,True,False,
+omniASR_CTC_1B,ctc,omniASR_CTC_1B,975065300,3.7,3.0,0.002,True,False,
+omniASR_CTC_3B,ctc,omniASR_CTC_3B,3080423636,12.0,8.0,0.003,True,False,
+omniASR_LLM_300M,llm,omniASR_LLM_300M,1627603584,6.1,5.0,0.09,True,True,
+omniASR_LLM_1B,llm,omniASR_LLM_1B,2275710592,8.5,6.0,0.091,True,True,
+tree_baoule_1000,hf_ctc,Tree-AI-lab/omniASR-CTC-300M-baoule-1000steps,325494996,1.3,2.0,,True,False,Checkpoint Tree AI Lab fine-tuné sur Waxal bau_tts

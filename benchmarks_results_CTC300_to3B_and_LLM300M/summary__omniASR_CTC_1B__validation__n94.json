@@ -1,0 +1,41 @@
+{
+  "model": "omniASR_CTC_1B",
+  "model_card": "omniASR_CTC_1B",
+  "family": "ctc",
+  "split": "validation",
+  "benchmark_config": {
+    "dataset_revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+    "max_examples": null,
+    "max_audio_seconds": 39.5,
+    "silence_peak_threshold": 0.005
+  },
+  "load_seconds": 126.94186072700018,
+  "inference_seconds": 12.03430759899993,
+  "peak_gpu_gib": 2.6949410438537598,
+  "metrics": [
+    {
+      "subset": "compatible_all",
+      "examples": 94,
+      "audio_hours": 0.31534524305555556,
+      "wer": 0.6759847522236341,
+      "wer_ci95_low": 0.63811117161527,
+      "wer_ci95_high": 0.7153351893320421,
+      "cer": 0.2385883039229984,
+      "cer_ci95_low": 0.21774049653372898,
+      "cer_ci95_high": 0.2617787268979492,
+      "rtf": 0.010600645786039337
+    },
+    {
+      "subset": "audible",
+      "examples": 94,
+      "audio_hours": 0.31534524305555556,
+      "wer": 0.6759847522236341,
+      "wer_ci95_low": 0.63811117161527,
+      "wer_ci95_high": 0.7153351893320421,
+      "cer": 0.2385883039229984,
+      "cer_ci95_low": 0.21774049653372898,
+      "cer_ci95_high": 0.2617787268979492,
+      "rtf": 0.010600645786039337
+    }
+  ]
+}

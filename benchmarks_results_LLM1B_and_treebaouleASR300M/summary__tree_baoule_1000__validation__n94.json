@@ -1,0 +1,41 @@
+{
+  "model": "tree_baoule_1000",
+  "model_card": "Tree-AI-lab/omniASR-CTC-300M-baoule-1000steps",
+  "family": "hf_ctc",
+  "split": "validation",
+  "benchmark_config": {
+    "dataset_revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+    "max_examples": null,
+    "max_audio_seconds": 39.5,
+    "silence_peak_threshold": 0.005
+  },
+  "load_seconds": 2.6198307380000188,
+  "inference_seconds": 8.106652083999961,
+  "peak_gpu_gib": 1.0992355346679688,
+  "metrics": [
+    {
+      "subset": "compatible_all",
+      "examples": 94,
+      "audio_hours": 0.31534524305555556,
+      "wer": 0.3583227445997459,
+      "wer_ci95_low": 0.328050680319541,
+      "wer_ci95_high": 0.3909823102905252,
+      "cer": 0.11856497010354382,
+      "cer_ci95_low": 0.10343824208794745,
+      "cer_ci95_high": 0.13681576034234558,
+      "rtf": 0.007140896686094561
+    },
+    {
+      "subset": "audible",
+      "examples": 94,
+      "audio_hours": 0.31534524305555556,
+      "wer": 0.3583227445997459,
+      "wer_ci95_low": 0.328050680319541,
+      "wer_ci95_high": 0.3909823102905252,
+      "cer": 0.11856497010354382,
+      "cer_ci95_low": 0.10343824208794745,
+      "cer_ci95_high": 0.13681576034234558,
+      "rtf": 0.007140896686094561
+    }
+  ]
+}
