@@ -35,6 +35,11 @@ domaine Waxal, pas encore la robustesse conversationnelle de Kouman AI.
 - `omniASR_LLM_300M`, conditionné par `bci_Latn`
 - `omniASR_LLM_1B`, conditionné par `bci_Latn`
 - `Tree-AI-lab/omniASR-CTC-300M-baoule-1000steps`
+- `Tree-AI-lab/omniasr-ctc-1b-baoule` (`tree_baoule_ctc1b_h200`) : `omniASR_CTC_1B`
+  fine-tuné sur Waxal `bau_tts` (audios ≤ 120 s, 1 × NVIDIA H200 sur Brev),
+  converti en `Wav2Vec2ForCTC`. Son entraînement a utilisé les splits Waxal
+  d'origine à la même révision : `validation` a servi à la sélection du
+  checkpoint (arrêt anticipé), jamais à l'entraînement ; `test` n'a pas été vu.
 
 Les modèles `omniASR_W2V_{300M,1B,3B}` sont inclus dans l'inventaire, mais pas
 dans le classement WER direct. Ce sont des encodeurs SSL sans tête CTC et sans
@@ -68,7 +73,7 @@ Si l'image Kaggle fournit PyTorch 2.10, la cellule installe automatiquement la
 combinaison PyTorch 2.8.0 / torchaudio 2.8.0 / torchvision 0.23.0 compatible,
 puis impose un redémarrage du kernel.
 
-L'inférence du checkpoint Hugging Face Tree AI Lab utilise directement
+L'inférence des checkpoints Hugging Face Tree AI Lab utilise directement
 `Wav2Vec2Processor` et `Wav2Vec2ForCTC`. Elle ne passe pas par
 `transformers.pipeline()`, ce qui évite que Transformers tente de charger une
 version résiduelle et incompatible de `torchcodec` dans Kaggle.

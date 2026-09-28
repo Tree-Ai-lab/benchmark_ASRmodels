@@ -253,6 +253,16 @@ MODEL_SPECS: dict[str, ModelSpec] = {
         None,
         notes="Checkpoint Tree AI Lab fine-tuné sur Waxal bau_tts",
     ),
+    "tree_baoule_ctc1b_h200": ModelSpec(
+        "tree_baoule_ctc1b_h200",
+        "hf_ctc",
+        "Tree-AI-lab/omniasr-ctc-1b-baoule",
+        975_065_300,
+        3.7,
+        3.0,
+        None,
+        notes="omniASR_CTC_1B fine-tuné sur Waxal bau_tts (≤ 120 s, 1 × H200 Brev), pas 1400",
+    ),
 }
 
 
