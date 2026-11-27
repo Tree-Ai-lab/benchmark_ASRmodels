@@ -94,8 +94,13 @@ benchmarks_results/
 │   ├── CTC300_to3B_and_LLM300M/
 │   ├── LLM1B_and_treebaouleASR300M/
 │   └── tree_baoule_ctc1b_h200/
-└── test/                               # score final, split jamais vu par les modèles
+└── test/                               # score final, split jamais vu par les modèles (7 modèles)
+    ├── benchmark_summary_all_models.csv  # tableau consolidé des 7 modèles
+    └── <modèle>/                         # un sous-dossier par modèle
 ```
+
+Avant chaque session Kaggle, vider `/kaggle/working/benchmark_results/` :
+sinon le zip embarque aussi les runs des sessions précédentes.
 
 Chaque dossier de run contient :
 

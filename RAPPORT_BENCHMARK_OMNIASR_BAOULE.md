@@ -1,6 +1,11 @@
 # Rapport de benchmarking des modèles OmniASR en baoulé
 
-> **Statut du rapport.** Les résultats ci-dessous portent sur le split `validation`. Ce split a servi à la sélection des checkpoints Tree AI Lab : il ne constitue pas une évaluation indépendante. L'évaluation finale sur le split `test`, jamais vu par les modèles, est en cours. Ses résultats seront rangés dans `benchmarks_results/test/` (voir section 13).
+> **Statut du rapport.** Le rapport couvre deux évaluations menées avec le même protocole :
+>
+> - sections 3 à 11 : le split `validation`, qui a servi à la sélection des checkpoints Tree AI Lab et ne constitue donc pas une évaluation indépendante ;
+> - section 13 : le split `test`, jamais vu par les modèles, qui fournit la **mesure finale**. La conclusion d'ensemble figure en section 14.
+>
+> Sur `test`, `tree_baoule_ctc1b_h200` obtient le WER le plus faible (36,76 %), suivi de `tree_baoule_1000` (39,91 %). Le meilleur modèle Meta, `omniASR_LLM_300M`, obtient 60,73 %.
 
 ## 1. Objet du rapport
 
@@ -273,7 +278,7 @@ Les checkpoints Tree AI Lab ont été adaptés à la langue et au corpus étudi�
 
 Le WER et le CER mesurent la proximité textuelle avec une référence unique. Ils ne mesurent pas directement la conservation du sens, l'intelligibilité pour un humain, la qualité des annotations ni l'effet réel des erreurs sur un système placé en aval de l'ASR.
 
-## 11. Conclusion factuelle
+## 11. Conclusion factuelle sur `validation`
 
 Sur les 94 énoncés courts du split `validation` de WaxalNLP `bau_tts` :
 
@@ -299,8 +304,159 @@ Les résultats sur `validation` sont regroupés dans `benchmarks_results/validat
 
 Chaque sous-dossier contient `benchmark_summary.csv`, `dataset_audit__validation.csv`, `model_inventory.csv`, ainsi qu'un fichier `predictions__*.csv` et un fichier `summary__*.json` par modèle.
 
-## 13. Évaluation sur le split `test`
+Les résultats sur `test` sont regroupés dans `benchmarks_results/test/`, avec un sous-dossier par modèle :
 
-Le split `test` de `bau_tts`, à la même révision, n'a servi ni à l'entraînement ni à la sélection des checkpoints Tree AI Lab. Il est évalué avec exactement le même protocole que `validation` : même normalisation, même durée maximale de 39,5 s, même seuil de silence et mêmes sept modèles.
+- `benchmarks_results/test/benchmark_summary_all_models.csv` : tableau consolidé des sept modèles ;
+- `benchmarks_results/test/<modèle>/` : `predictions__<modèle>__test__n92.csv`, `summary__<modèle>__test__n92.json`, `dataset_audit__test.csv` et `model_inventory.csv`.
 
-Les résultats seront rangés dans `benchmarks_results/test/`, séparément de ceux de `validation`. Ce sont eux qui serviront de mesure finale de la comparaison entre les modèles Tree AI Lab et les modèles Meta. Cette section sera complétée une fois l'exécution terminée.
+Le fichier d'audit `dataset_audit__test.csv` est identique dans les sept sous-dossiers.
+
+## 13. Évaluation finale sur le split `test`
+
+Le split `test` de `bau_tts`, à la même révision, n'a servi ni à l'entraînement ni à la sélection des checkpoints Tree AI Lab. Il a été évalué avec exactement le même protocole que `validation` : même normalisation, même durée maximale de 39,5 s, même seuil de silence, mêmes sept modèles et même pipeline d'inférence.
+
+### 13.1 Données évaluées
+
+| Élément | Valeur |
+|---|---|
+| Split | `test` |
+| Révision figée | `5f4d8ca24f2b9d168b2ee545f1febaaff4b40580` |
+| Exemples présents dans le split | 122 |
+| Durée totale du split | environ 1,596 h |
+| Exemples effectivement évalués | 92, tous audibles |
+| Durée effectivement évaluée | environ 0,290 h, soit 17 min 26 s |
+| Exemples exclus pour incompatibilité de durée | 30, de 40,6 s à 624 s |
+| Durée cumulée des exemples exclus | environ 1,306 h, soit 78 min 21 s (81,8 % de la durée du split) |
+
+| Locuteur | Nombre d'exemples évalués |
+|---|---:|
+| JH | 26 |
+| JK | 15 |
+| KK | 23 |
+| RK | 28 |
+| **Total** | **92** |
+
+Les sept systèmes ont été évalués sur les mêmes 92 identifiants et les mêmes références : la signature calculée sur l'ensemble ordonné des références est identique dans les sept fichiers de prédictions.
+
+### 13.2 Résultats globaux
+
+| Rang WER | Modèle | WER | IC 95 % du WER | CER | IC 95 % du CER | RTF | Temps d'inférence | Pic GPU |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `tree_baoule_ctc1b_h200` | **36,76 %** | 29,92–45,06 % | **14,89 %** | 8,99–24,81 % | 0,0105 | 11,01 s | 2,32 Gio |
+| 2 | `tree_baoule_1000` | 39,91 % | 33,27–47,85 % | 16,17 % | 10,27–25,98 % | 0,0055 | 5,74 s | 1,11 Gio |
+| 3 | `omniASR_LLM_300M` | 60,73 % | 55,04–66,92 % | 25,68 % | 20,00–34,48 % | 0,1326 | 138,68 s | 3,91 Gio |
+| 4 | `omniASR_LLM_1B` | 62,98 % | 57,53–68,83 % | 26,08 % | 20,17–34,81 % | 0,1394 | 145,80 s | 5,13 Gio |
+| 5 | `omniASR_CTC_1B` | 74,04 % | 68,34–79,20 % | 28,03 % | 22,29–36,72 % | 0,0111 | 11,60 s | 2,69 Gio |
+| 6 | `omniASR_CTC_300M` | 76,93 % | 71,46–81,72 % | 29,65 % | 23,82–38,27 % | 0,0073 | 7,61 s | 1,47 Gio |
+| 7 | `omniASR_CTC_3B` | 76,99 % | 73,00–80,86 % | 30,63 % | 25,13–39,38 % | 0,0248 | 25,93 s | 6,65 Gio |
+
+Le classement selon le CER est identique au classement selon le WER. Les intervalles de confiance du CER sont nettement plus larges que sur `validation` ; la section 13.7 en donne la cause.
+
+### 13.3 Analyse des écarts
+
+**Checkpoints Tree AI Lab et modèles Meta d'origine.** Le fine-tuning réduit l'erreur d'environ moitié pour les deux tailles d'encodeur :
+
+| Comparaison | WER | Réduction relative | CER | Réduction relative | Écart de WER apparié (IC 95 %) |
+|---|---:|---:|---:|---:|---:|
+| `omniASR_CTC_1B` → `tree_baoule_ctc1b_h200` | 74,04 → 36,76 % | 50,4 % | 28,03 → 14,89 % | 46,9 % | −37,28 pts (−43,5 à −31,5) |
+| `omniASR_CTC_300M` → `tree_baoule_1000` | 76,93 → 39,91 % | 48,1 % | 29,65 → 16,17 % | 45,5 % | −37,02 pts (−42,9 à −31,4) |
+
+**Checkpoints Tree AI Lab 1B et 300M.** `tree_baoule_ctc1b_h200` obtient un WER inférieur de 3,15 points (réduction relative de 7,9 %) et un CER inférieur de 1,28 point à ceux de `tree_baoule_1000`. L'intervalle bootstrap apparié de l'écart de WER va approximativement de −5,3 à −0,9 points : l'écart est établi sur l'échantillon, mais il est plus faible que sur `validation` (−4,26 points). Énoncé par énoncé, le checkpoint 1B obtient un WER inférieur sur 41 énoncés, égal sur 29 et supérieur sur 22. Comme en 5.3, cette comparaison n'isole pas l'effet de la taille de l'encodeur.
+
+**Checkpoints Tree AI Lab et meilleur modèle Meta.** Sur `test`, le meilleur modèle Meta est `omniASR_LLM_300M`. L'écart apparié de WER est d'environ −23,97 points pour `tree_baoule_ctc1b_h200` (IC 95 % : −28,3 à −19,8) et −20,82 points pour `tree_baoule_1000` (IC 95 % : −24,6 à −17,0).
+
+**LLM-1B et LLM-300M.** L'ordre est inversé par rapport à `validation` : le LLM-300M obtient un WER inférieur de 2,25 points. L'intervalle apparié de `LLM-1B − LLM-300M` va approximativement de −0,7 à +5,3 points. Sur les deux splits, l'ordre entre ces deux modèles n'est donc pas statistiquement établi.
+
+**Modèles CTC de Meta.** Le CTC-1B reste le meilleur des trois, mais son écart avec le CTC-300M (−2,89 points, IC apparié de −5,9 à +0,3) n'est plus établi sur `test`, alors qu'il l'était sur `validation`. Le CTC-3B et le CTC-300M restent indiscernables (+0,06 point, IC de −3,2 à +3,3).
+
+### 13.4 Résultats par locuteur
+
+Chaque cellule contient `WER / CER`.
+
+| Modèle | JH, n=26 | JK, n=15 | KK, n=23 | RK, n=28 |
+|---|---:|---:|---:|---:|
+| `tree_baoule_ctc1b_h200` | 38,9 / 10,6 % | 48,9 / 30,6 % | 32,0 / 9,5 % | 30,6 / 10,3 % |
+| `tree_baoule_1000` | 43,7 / 13,1 % | 54,0 / 32,3 % | 30,8 / 9,1 % | 34,1 / 11,5 % |
+| `omniASR_LLM_300M` | 62,9 / 22,6 % | 66,4 / 40,0 % | 53,5 / 19,5 % | 60,2 / 21,7 % |
+| `omniASR_LLM_1B` | 59,3 / 21,0 % | 68,7 / 38,6 % | 54,1 / 18,4 % | 67,0 / 25,4 % |
+| `omniASR_CTC_1B` | 80,8 / 28,2 % | 78,4 / 41,2 % | 63,7 / 18,5 % | 73,3 / 24,7 % |
+| `omniASR_CTC_300M` | 71,3 / 24,8 % | 86,2 / 44,7 % | 65,9 / 19,6 % | 81,2 / 28,6 % |
+| `omniASR_CTC_3B` | 78,1 / 29,1 % | 84,2 / 45,7 % | 71,6 / 22,0 % | 75,0 / 26,6 % |
+
+`tree_baoule_ctc1b_h200` obtient le WER le plus faible pour JH, JK et RK. Pour KK, `tree_baoule_1000` obtient un WER légèrement inférieur (30,8 % contre 32,0 %). Les scores élevés de tous les modèles pour JK s'expliquent en grande partie par l'énoncé anormal décrit en 13.7.
+
+### 13.5 Nature des erreurs de mots
+
+| Modèle | Substitutions | Suppressions | Insertions | Part S / D / I | Transcriptions exactes |
+|---|---:|---:|---:|---:|---:|
+| `tree_baoule_ctc1b_h200` | 388 | 141 | 43 | 67,8 / 24,7 / 7,5 % | 7/92 |
+| `tree_baoule_1000` | 424 | 148 | 49 | 68,3 / 23,8 / 7,9 % | 8/92 |
+| `omniASR_LLM_300M` | 678 | 155 | 112 | 71,7 / 16,4 / 11,9 % | 0/92 |
+| `omniASR_LLM_1B` | 691 | 166 | 123 | 70,5 / 16,9 / 12,6 % | 0/92 |
+| `omniASR_CTC_1B` | 803 | 320 | 29 | 69,7 / 27,8 / 2,5 % | 0/92 |
+| `omniASR_CTC_300M` | 732 | 457 | 8 | 61,2 / 38,2 / 0,7 % | 0/92 |
+| `omniASR_CTC_3B` | 799 | 382 | 17 | 66,7 / 31,9 / 1,4 % | 0/92 |
+
+Les tendances observées sur `validation` se retrouvent : les modèles CTC Meta suppriment davantage de mots et en insèrent peu ; les LLM insèrent davantage. La part des suppressions est plus élevée qu'en validation pour tous les modèles, en partie à cause de l'énoncé décrit en 13.7, où environ 90 mots de référence ne sont pas prononcés dans l'audio. Aucun modèle ne produit de transcription vide.
+
+### 13.6 Comparaisons appariées avec les checkpoints Tree AI Lab
+
+| Modèle comparé | `tree_baoule_1000` V / É / D | `tree_baoule_ctc1b_h200` V / É / D | Écart de WER apparié de `ctc1b_h200` (IC 95 %) |
+|---|---:|---:|---:|
+| `tree_baoule_1000` | — | 41 / 29 / 22 | −3,15 pts (−5,3 à −0,9) |
+| `omniASR_LLM_300M` | 79 / 8 / 5 | 80 / 6 / 6 | −23,97 pts (−28,3 à −19,8) |
+| `omniASR_LLM_1B` | 79 / 6 / 7 | 79 / 9 / 4 | −26,22 pts (−31,6 à −21,3) |
+| `omniASR_CTC_1B` | 87 / 3 / 2 | 85 / 5 / 2 | −37,28 pts (−43,5 à −31,5) |
+| `omniASR_CTC_300M` | 82 / 6 / 4 | 83 / 7 / 2 | −40,17 pts (−46,3 à −34,2) |
+| `omniASR_CTC_3B` | 86 / 4 / 2 | 86 / 4 / 2 | −40,23 pts (−45,3 à −34,8) |
+
+V / É / D : nombre d'énoncés où le checkpoint Tree AI Lab obtient un WER inférieur, égal ou supérieur. Tous les intervalles appariés excluent zéro.
+
+### 13.7 Énoncé anormal et analyse de sensibilité
+
+L'énoncé `bau_JK_JK_BCI_1_49` (locuteur JK) dure 8,0 s, mais sa référence contient 100 mots et 433 caractères, soit 54 caractères par seconde. Sur les deux splits, la médiane est d'environ 5,5 caractères par seconde et aucun autre énoncé ne dépasse 15,2. L'audio ne contient manifestement que le début du texte de référence. Tous les modèles transcrivent correctement ce début, puis s'arrêtent : chacun accumule entre 379 et 391 erreurs de caractères sur cet énoncé. Pour `tree_baoule_ctc1b_h200`, cet énoncé représente à lui seul 37 % des erreurs de caractères du split.
+
+Aucun énoncé comparable n'a été détecté dans `validation`. Conformément au protocole, cet énoncé reste inclus dans les résultats officiels des sections 13.2 à 13.6. Le tableau suivant indique, à titre de sensibilité uniquement, les résultats obtenus sans lui (91 énoncés) :
+
+| Modèle | WER | IC 95 % du WER | CER | IC 95 % du CER |
+|---|---:|---:|---:|---:|
+| `tree_baoule_ctc1b_h200` | 33,10 % | 29,28–36,94 % | 9,96 % | 8,82–11,15 % |
+| `tree_baoule_1000` | 36,33 % | 32,22–40,15 % | 11,29 % | 10,10–12,54 % |
+| `omniASR_LLM_300M` | 58,38 % | 54,08–62,82 % | 21,41 % | 19,51–23,35 % |
+| `omniASR_LLM_1B` | 60,78 % | 56,50–64,99 % | 21,84 % | 19,69–24,15 % |
+| `omniASR_CTC_1B` | 72,46 % | 67,45–76,90 % | 23,85 % | 21,86–25,68 % |
+| `omniASR_CTC_300M` | 75,48 % | 70,86–79,80 % | 25,53 % | 23,20–27,88 % |
+| `omniASR_CTC_3B` | 75,69 % | 72,23–78,88 % | 26,61 % | 24,60–28,62 % |
+
+Le classement est inchangé. L'écart apparié `ctc1b_h200 − tree_baoule_1000` reste établi (−3,23 points, IC de −5,5 à −0,8). Les intervalles de confiance du CER retrouvent une largeur comparable à celle de `validation`.
+
+### 13.8 Comparaison entre `validation` et `test`
+
+| Modèle | WER validation | WER test | Écart | WER test sans l'énoncé anormal | Écart |
+|---|---:|---:|---:|---:|---:|
+| `tree_baoule_ctc1b_h200` | 31,58 % | 36,76 % | +5,18 | 33,10 % | +1,52 |
+| `tree_baoule_1000` | 35,83 % | 39,91 % | +4,08 | 36,33 % | +0,50 |
+| `omniASR_LLM_300M` | 60,55 % | 60,73 % | +0,18 | 58,38 % | −2,17 |
+| `omniASR_LLM_1B` | 59,66 % | 62,98 % | +3,32 | 60,78 % | +1,12 |
+| `omniASR_CTC_1B` | 67,60 % | 74,04 % | +6,44 | 72,46 % | +4,86 |
+| `omniASR_CTC_300M` | 75,98 % | 76,93 % | +0,95 | 75,48 % | −0,50 |
+| `omniASR_CTC_3B` | 75,35 % | 76,99 % | +1,64 | 75,69 % | +0,34 |
+
+Tous les modèles ont un WER plus élevé sur `test` que sur `validation`, Tree AI Lab comme Meta. Une fois l'énoncé anormal écarté, la hausse des deux checkpoints Tree AI Lab (+1,5 et +0,5 point) est du même ordre que celle des modèles Meta, qui n'ont jamais vu `validation`. Elle reste aussi inférieure à la largeur des intervalles de confiance. Ces résultats ne montrent donc pas d'avantage marqué obtenu par la sélection des checkpoints sur `validation`. L'échantillon reste toutefois trop petit pour exclure un effet modéré.
+
+Les limites décrites en section 10 s'appliquent aussi à `test`, à l'exception de 10.1 : taille réduite de l'échantillon, exclusion de 81,8 % de la durée audio, domaine `bau_tts` avec les quatre mêmes locuteurs que dans les autres splits, comparaison entre modèles fine-tunés et modèles zéro-shot.
+
+## 14. Conclusion d'ensemble
+
+Sur les 92 énoncés courts du split `test` de WaxalNLP `bau_tts`, jamais vus par les modèles :
+
+- les deux checkpoints Tree AI Lab obtiennent les WER et CER les plus faibles, `tree_baoule_ctc1b_h200` (36,76 % de WER) devant `tree_baoule_1000` (39,91 %) ;
+- l'écart entre les deux checkpoints Tree AI Lab (−3,15 points) est établi par la comparaison appariée, mais il est faible au regard de l'écart avec les modèles Meta ;
+- par rapport à leur modèle Meta d'origine, les deux checkpoints Tree AI Lab réduisent le WER d'environ 37 points, soit près de la moitié des erreurs ;
+- par rapport au meilleur modèle Meta sur ce split (`omniASR_LLM_300M`), l'écart de WER est d'environ −24 points pour `tree_baoule_ctc1b_h200` et −21 points pour `tree_baoule_1000` ;
+- l'ordre entre LLM-300M et LLM-1B, comme l'ordre entre les trois modèles CTC Meta, n'est pas statistiquement établi sur ce split ;
+- les classements de `validation` et de `test` concordent pour les modèles dont les écarts sont établis ;
+- un énoncé du split `test` présente un audio incomplet par rapport à sa référence ; l'écarter ne modifie pas le classement ;
+- les checkpoints Tree AI Lab, de type CTC, sont 12 à 25 fois plus rapides que les modèles LLM Meta.
+
+Ces résultats mesurent la transcription d'énoncés courts lus du domaine Waxal `bau_tts`. Ils ne mesurent ni la qualité sur des enregistrements longs, ni la robustesse à la parole spontanée ou à des locuteurs extérieurs au dataset.

@@ -1,0 +1,41 @@
+{
+  "model": "omniASR_LLM_300M",
+  "model_card": "omniASR_LLM_300M",
+  "family": "llm",
+  "split": "test",
+  "benchmark_config": {
+    "dataset_revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+    "max_examples": null,
+    "max_audio_seconds": 39.5,
+    "silence_peak_threshold": 0.005
+  },
+  "load_seconds": 127.031735991,
+  "inference_seconds": 138.6781736009999,
+  "peak_gpu_gib": 3.9086155891418457,
+  "metrics": [
+    {
+      "subset": "compatible_all",
+      "examples": 92,
+      "audio_hours": 0.29049934027777774,
+      "wer": 0.6073264781491002,
+      "wer_ci95_low": 0.5504159524011579,
+      "wer_ci95_high": 0.6692088266195074,
+      "cer": 0.25682819383259914,
+      "cer_ci95_low": 0.19995650708056206,
+      "cer_ci95_high": 0.34475022307854064,
+      "rtf": 0.13260517167554278
+    },
+    {
+      "subset": "audible",
+      "examples": 92,
+      "audio_hours": 0.29049934027777774,
+      "wer": 0.6073264781491002,
+      "wer_ci95_low": 0.5504159524011579,
+      "wer_ci95_high": 0.6692088266195074,
+      "cer": 0.25682819383259914,
+      "cer_ci95_low": 0.19995650708056206,
+      "cer_ci95_high": 0.34475022307854064,
+      "rtf": 0.13260517167554278
+    }
+  ]
+}
