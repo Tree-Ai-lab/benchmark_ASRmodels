@@ -83,7 +83,23 @@ Pour un premier passage, utiliser `SPLIT = "validation"`. Ne basculer vers
 
 ## Sorties
 
-- `results/predictions__<modèle>__<split>__n<exemples>.csv`
-- `results/summary__<modèle>__<split>__n<exemples>.json`
-- `results/benchmark_summary.csv`
-- `results/dataset_audit__<split>.csv`
+Les résultats sont rangés par split pour ne jamais mélanger sélection et score
+final. Dans Kaggle, le notebook écrit dans `/kaggle/working/benchmark_results/<split>/`
+et `save_run` refuse d'écrire un run dans le dossier d'un autre split.
+
+```
+benchmarks_results/
+├── validation/                         # sélection de modèle (déjà exécuté, 7 modèles)
+│   ├── benchmark_summary_all_models.csv  # tableau consolidé des 7 modèles
+│   ├── CTC300_to3B_and_LLM300M/
+│   ├── LLM1B_and_treebaouleASR300M/
+│   └── tree_baoule_ctc1b_h200/
+└── test/                               # score final, split jamais vu par les modèles
+```
+
+Chaque dossier de run contient :
+
+- `predictions__<modèle>__<split>__n<exemples>.csv`
+- `summary__<modèle>__<split>__n<exemples>.json`
+- `benchmark_summary.csv`
+- `dataset_audit__<split>.csv`

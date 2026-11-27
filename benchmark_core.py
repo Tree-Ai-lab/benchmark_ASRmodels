@@ -474,6 +474,12 @@ def save_run(
     output_dir: str | Path,
 ) -> tuple[Path, Path]:
     output_dir = Path(output_dir)
+    # Garde-fou : un run ne doit jamais atterrir dans le dossier d'un autre split.
+    if output_dir.name in {"validation", "test"} and output_dir.name != summary["split"]:
+        raise ValueError(
+            f"Split '{summary['split']}' écrit dans le dossier '{output_dir}' : "
+            "validation et test doivent rester séparés"
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     num_examples = summary["metrics"][0]["examples"]
     stem = (
